@@ -1,0 +1,98 @@
+{
+  "zerg": {
+    "target": "zvx_serral_safe_macro_opener"
+  },
+
+  "zvx_serral_safe_macro_opener": {
+    "steps": [
+      { "time": "0:12", "supply": 13, "action": "Overlord" },
+      { "time": "0:44", "supply": 17, "action": "Extractor" },
+      { "time": "0:50", "supply": 17, "action": "Spawning Pool" },
+      { "time": "1:18", "supply": 18, "action": "Hatchery [natural]" },
+      { "time": "1:36", "supply": 18, "action": "Queen [@Pool finish; pull second drone off gas]" },
+      { "time": "1:37", "supply": 20, "action": "2x Zergling" },
+      { "time": "1:45", "supply": 21, "action": "Metabolic Boost [take one more drone off gas]" },
+      { "time": "1:52", "supply": 22, "action": "Overlord" },
+      { "time": "2:12", "supply": 22, "action": "Queen [main]" },
+      { "time": "2:29", "supply": 27, "action": "Queen [natural]" },
+      { "time": "2:49", "supply": 31, "action": "Pneumatized Carapace" },
+      { "time": "2:54", "supply": 36, "action": "Overlord" },
+      { "time": "3:08", "supply": 36, "action": "Hatchery [third; drones back on gas]" },
+      { "time": "3:25", "supply": 37, "action": "Overlord [scout after each macro cycle]" },
+      { "time": "3:29", "supply": 40, "action": "Zergling" },
+      { "time": "3:33", "supply": 40, "action": "Queen [natural]" },
+      { "time": "3:43", "supply": 43, "action": "Overlord" },
+      { "time": "3:48", "supply": 43, "action": "2x Zergling" },
+      { "time": "4:03", "supply": 51, "action": "Zergling" },
+      { "time": "4:10", "supply": 52, "action": "Queen" },
+      { "time": "4:12", "supply": 54, "action": "2x Zergling" },
+      { "time": "4:18", "supply": 56, "action": "Baneling Nest [if bio pressure is scouted]" },
+      { "time": "4:21", "supply": 56, "action": "Queen" },
+      { "time": "4:30", "action": "Spore Crawler [if fast air is scouted]" },
+      { "time": "4:34", "supply": 62, "action": "Zergling" },
+      { "time": "4:42", "supply": 65, "action": "Lair" },
+      { "time": "4:59", "supply": 72, "action": "2x Extractor [at 3-base minerals]" },
+      { "time": "5:14", "supply": 73, "action": "2x Evolution Chamber" },
+      { "time": "5:21", "action": "Queen" },
+      { "time": "5:37", "supply": 83, "action": "Extractor" },
+      { "time": "5:39", "supply": 83, "action": "Centrifugal Hooks" },
+      { "time": "5:50", "supply": 88, "action": "Zerg Ground Armor Level 1" },
+      { "time": "5:55", "action": "Zerg Missile Weapons Level 1 [or Melee based on composition]" },
+      { "time": "6:00", "action": "[benchmark: 61 drones, 1/1 and Bane Speed on the way, 31 Zerglings, 7 Queens]" },
+      { "time": "6:11", "supply": 91, "action": "Hatchery [fourth or macro hatch if safe]" },
+      { "time": "6:14", "supply": 92, "action": "Overseer [scout tech]" },
+      { "time": "6:28", "supply": 100, "action": "Infestation Pit [only if game state supports it]" },
+      { "time": "6:45", "action": "[continue scout-based: drone hard unless under attack and choose tech by matchup]" }
+    ]
+  },
+
+  "protoss": {
+    "target": "pvx_stalker_colossus_macro"
+  },
+
+  "pvx_stalker_colossus_macro": {
+    "steps": [
+      { "time": "0:20", "supply": 14, "action": "Pylon" },
+      { "time": "0:40", "supply": 15, "action": "Gateway" },
+      { "time": "0:48", "supply": 16, "action": "Assimilator" },
+      { "time": "0:58", "supply": 17, "action": "Assimilator" },
+      { "time": "1:13", "supply": 19, "action": "Gateway" },
+      { "time": "1:28", "supply": 20, "action": "Cybernetics Core" },
+      { "time": "1:37", "supply": 20, "action": "Pylon" },
+      { "time": "2:02", "supply": 23, "action": "2x Stalker" },
+      { "time": "2:08", "supply": 27, "action": "Warp Gate" },
+      { "time": "2:24", "supply": 27, "action": "2x Stalker" },
+      { "time": "2:36", "supply": 31, "action": "Pylon" },
+      { "time": "2:56", "supply": 31, "action": "Nexus" },
+      { "time": "3:10", "supply": 32, "action": "Robotics Facility" },
+      { "time": "3:22", "supply": 33, "action": "Pylon" },
+      { "time": "3:48", "action": "Gateway" },
+      { "time": "3:57", "supply": 34, "action": "Observer" },
+      { "time": "4:00", "supply": 34, "action": "Robotics Bay" },
+      { "time": "4:06", "supply": 35, "action": "2x Stalker" },
+      { "time": "4:27", "supply": 43, "action": "Immortal" },
+      { "time": "4:45", "supply": 49, "action": "2x Assimilator" },
+      { "time": "4:55", "supply": 51, "action": "Colossus" },
+      { "time": "5:05", "supply": 58, "action": "Extended Thermal Lance" },
+      { "time": "5:22", "supply": 61, "action": "Pylon" },
+      { "time": "5:35", "supply": 62, "action": "Nexus" },
+      { "time": "5:53", "supply": 64, "action": "Colossus" },
+      { "time": "6:02", "supply": 72, "action": "Forge" },
+      { "time": "6:11", "supply": 74, "action": "2x Stalker" },
+      { "time": "6:22", "supply": 78, "action": "Gateway" },
+      { "time": "6:30", "supply": 78, "action": "Protoss Ground Weapons Level 1" },
+      { "time": "6:36", "supply": 78, "action": "Colossus" },
+      { "time": "6:52", "supply": 86, "action": "Twilight Council" },
+      { "time": "6:57", "supply": 89, "action": "2x Stalker" },
+      { "time": "7:14", "supply": 96, "action": "2x Photon Cannon [safety]" },
+      { "time": "7:24", "supply": 99, "action": "Colossus" },
+      { "time": "7:31", "supply": 108, "action": "Charge" },
+      { "time": "7:48", "supply": 109, "action": "2x Gateway" },
+      { "time": "7:58", "supply": 109, "action": "Gateway" },
+      { "time": "8:08", "supply": 117, "action": "Observer" },
+      { "time": "8:20", "supply": 124, "action": "Protoss Ground Weapons Level 2" },
+      { "time": "8:23", "supply": 124, "action": "Colossus" },
+      { "time": "8:38", "supply": 133, "action": "Nexus" }
+    ]
+  }
+}

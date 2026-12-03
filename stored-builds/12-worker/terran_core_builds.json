@@ -1,0 +1,2433 @@
+{
+  "terran": {
+    "target": "initial_depot_core"
+  },
+  "initial_depot_core": {
+    "steps": [
+      {
+        "time": "0:17",
+        "supply": 14,
+        "action": "Supply Depot [ramp]"
+      },
+      {
+        "time": "0:24",
+        "decision": {
+          "1": {
+            "label": "CC First [greedy economy; punishable]",
+            "target": "cc_first_bio_tvp_byun_optional_after_depot"
+          },
+          "2": {
+            "label": "Barracks First [standard flexible opener]",
+            "target": "barracks_first_location_gate"
+          },
+          "3": {
+            "label": "Gas First [fast tech or all-in]",
+            "target": "gas_first_refinery_core"
+          }
+        }
+      }
+    ]
+  },
+  "barracks_first_location_gate": {
+    "steps": [
+      {
+        "time": "0:34",
+        "decision": {
+          "1": {
+            "label": "At-home Barracks [safe expand pressure]",
+            "target": "at_home_barracks_refinery_core"
+          },
+          "2": {
+            "label": "Proxy 2-Rax Reaper [TvT uThermal]",
+            "target": "proxy_2rax_pressure_core"
+          },
+          "3": {
+            "label": "Proxy 2-Rax Marauder [TvP Starlord]",
+            "target": "proxy_2rax_marauder_tvp_after_core"
+          }
+        }
+      }
+    ]
+  },
+  "at_home_barracks_refinery_core": {
+    "steps": [
+      {
+        "time": "0:40",
+        "supply": 15,
+        "action": "Barracks"
+      },
+      {
+        "time": "0:43",
+        "supply": 16,
+        "action": "Refinery"
+      },
+      {
+        "time": "0:50",
+        "decision": {
+          "1": {
+            "label": "2-Gas Reaper Factory [TvT map control]",
+            "target": "tvt_two_gas_reaper_factory_core"
+          },
+          "2": {
+            "label": "One-Gas Expand [standard macro]",
+            "target": "one_gas_expand_first_unit_gate"
+          }
+        }
+      }
+    ]
+  },
+  "one_gas_expand_first_unit_gate": {
+    "steps": [
+      {
+        "time": "1:24",
+        "decision": {
+          "1": {
+            "label": "Medivac-Cyclone [TvP early pressure]",
+            "target": "tvp_clem_medivac_cyclone_pressure_after_core"
+          },
+          "2": {
+            "label": "Reaper Expand [safe scout into macro]",
+            "target": "reaper_expand_core"
+          }
+        }
+      }
+    ]
+  },
+  "reaper_expand_core": {
+    "steps": [
+      {
+        "time": "1:27",
+        "supply": 19,
+        "action": "Reaper"
+      },
+      {
+        "time": "1:27",
+        "supply": 19,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:40",
+        "supply": 20,
+        "action": "Command Center"
+      },
+      {
+        "time": "1:46",
+        "decision": {
+          "1": {
+            "label": "+1 3-Rax Pressure [TvZ early timing]",
+            "target": "tvz_3rax_pressure_after_reaper_expand"
+          },
+          "2": {
+            "label": "Standard Tech [normal expand follow-up]",
+            "target": "normal_reaper_expand_tech_core"
+          }
+        }
+      }
+    ]
+  },
+  "normal_reaper_expand_tech_core": {
+    "steps": [
+      {
+        "time": "1:50",
+        "supply": 20,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:00",
+        "supply": 21,
+        "action": "Marine"
+      },
+      {
+        "time": "2:10",
+        "supply": 23,
+        "action": "Factory"
+      },
+      {
+        "time": "2:14",
+        "decision": {
+          "1": {
+            "label": "Safe 3-1-1 Raven [TvP safe macro]",
+            "target": "tvp_safe_standard_3_1_1_raven_tank_after_core"
+          },
+          "2": {
+            "label": "Fast 3CC Hellion [TvZ greedy macro]",
+            "target": "tvz_fast3cc_hellion_core"
+          }
+        }
+      }
+    ]
+  },
+  "tvz_fast3cc_hellion_core": {
+    "steps": [
+      {
+        "time": "2:21",
+        "supply": 24,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "2:40",
+        "supply": 26,
+        "action": "Command Center [third in main]"
+      },
+      {
+        "time": "2:50",
+        "supply": 26,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "2:55",
+        "decision": {
+          "1": {
+            "label": "4-Hellion Liberator [bio-mine]",
+            "target": "tvz_clem_fast3cc_hellion_liberator_bio_mine_after_core"
+          },
+          "2": {
+            "label": "6-Hellion Banshee [bio-tank]",
+            "target": "tvz_clem_fast3cc_hellion_banshee_bio_tank_after_core"
+          }
+        }
+      }
+    ]
+  },
+  "tvt_two_gas_reaper_factory_core": {
+    "steps": [
+      {
+        "time": "0:53",
+        "supply": 16,
+        "action": "Refinery [second]"
+      },
+      {
+        "time": "1:27",
+        "supply": 19,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:28",
+        "supply": 19,
+        "action": "Reaper"
+      },
+      {
+        "time": "1:31",
+        "supply": 19,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "1:43",
+        "supply": 20,
+        "action": "Factory [pull SCVs off gas for expand]"
+      },
+      {
+        "time": "1:58",
+        "decision": {
+          "1": {
+            "label": "Safe Factory Expand [TvT standard 2-Raven Viking/Tank macro]",
+            "target": "tvt_safe_factory_expand_3cc_raven_tank_after_core"
+          },
+          "2": {
+            "label": "FoxeR Raven Timing [3-Reaper pressure]",
+            "target": "tvt_foxer_3reaper_2hellion_raven_after_core"
+          }
+        }
+      }
+    ]
+  },
+  "proxy_2rax_pressure_core": {
+    "steps": [
+      {
+        "time": "0:36",
+        "supply": 14,
+        "action": "Barracks [proxy]"
+      },
+      {
+        "time": "0:42",
+        "supply": 14,
+        "action": "Refinery"
+      },
+      {
+        "time": "0:56",
+        "supply": 14,
+        "action": "Barracks [proxy second]"
+      },
+      {
+        "time": "1:23",
+        "supply": 17,
+        "action": "Reaper"
+      },
+      {
+        "time": "1:26",
+        "supply": 17,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:34",
+        "supply": 17,
+        "action": "Refinery"
+      },
+      {
+        "time": "1:43",
+        "supply": 17,
+        "action": "Reaper"
+      },
+      {
+        "time": "2:00",
+        "supply": 19,
+        "action": "Reaper"
+      },
+      {
+        "time": "2:07",
+        "supply": 21,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:26",
+        "supply": 22,
+        "action": "Factory"
+      },
+      {
+        "time": "2:51",
+        "supply": 26,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "3:13",
+        "supply": 31,
+        "action": "Hellion"
+      },
+      {
+        "time": "3:40",
+        "supply": 34,
+        "action": "Command Center"
+      },
+      {
+        "time": "3:54",
+        "supply": 36,
+        "action": "Starport"
+      },
+      {
+        "time": "4:04",
+        "supply": 36,
+        "action": "Supply Depot"
+      }
+    ],
+    "disabled": true
+  },
+  "gas_first_refinery_core": {
+    "steps": [
+      {
+        "time": "0:28",
+        "supply": 15,
+        "action": "Refinery"
+      },
+      {
+        "time": "0:45",
+        "supply": 16,
+        "action": "Barracks"
+      },
+      {
+        "time": "0:54",
+        "decision": {
+          "1": {
+            "label": "6 Banshee Mech [TvZ gas-first opener]",
+            "target": "tvz_mech_6_banshee_first_steps_after_core"
+          },
+          "2": {
+            "label": "One-Base 1-1-1 [two-gas all-in]",
+            "target": "one_base_two_gas_111_core"
+          }
+        }
+      }
+    ],
+    "disabled": true
+  },
+  "one_base_two_gas_111_core": {
+    "steps": [
+      {
+        "time": "0:57",
+        "supply": 16,
+        "action": "Refinery [second]"
+      },
+      {
+        "time": "1:30",
+        "decision": {
+          "1": {
+            "label": "Tank/Viking/Liberator [air-control all-in]",
+            "target": "one_base_tank_viking_liberator_push_after_core"
+          },
+          "2": {
+            "label": "Cloak Banshee/Tank [one-base tech all-in]",
+            "target": "one_base_cloak_banshee_tank_allin_after_core"
+          }
+        }
+      }
+    ]
+  },
+  "cc_first_bio_tvp_byun_optional_after_depot": {
+    "steps": [
+      {
+        "time": "1:00",
+        "supply": 17,
+        "action": "Command Center"
+      },
+      {
+        "time": "1:15",
+        "supply": 18,
+        "action": "Barracks"
+      },
+      {
+        "time": "1:20",
+        "supply": 19,
+        "action": "Refinery"
+      },
+      {
+        "time": "1:35",
+        "supply": 20,
+        "action": "Barracks"
+      },
+      {
+        "time": "2:02",
+        "supply": 22,
+        "action": "Marine [keep producing from all Barracks]"
+      },
+      {
+        "time": "2:05",
+        "supply": 23,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "2:10",
+        "supply": 23,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "2:11",
+        "supply": 23,
+        "action": "Barracks Reactor [first Barracks]"
+      },
+      {
+        "time": "2:21",
+        "supply": 23,
+        "action": "Barracks Tech Lab [second Barracks]"
+      },
+      {
+        "time": "2:23",
+        "supply": 23,
+        "action": "Barracks [third at 150 minerals]"
+      },
+      {
+        "time": "2:25",
+        "supply": 23,
+        "action": "Refinery [second]"
+      },
+      {
+        "time": "2:39",
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:40",
+        "action": "Stimpack [estimated from Tech Lab completion]"
+      },
+      {
+        "time": "3:15",
+        "action": "Engineering Bay"
+      },
+      {
+        "time": "3:16",
+        "action": "Barracks Reactor [third Barracks]"
+      },
+      {
+        "time": "3:26",
+        "action": "Supply Depot"
+      },
+      {
+        "time": "3:40",
+        "action": "Factory"
+      },
+      {
+        "time": "3:41",
+        "action": "Missile Turret [safety if needed]"
+      },
+      {
+        "time": "3:43",
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "4:22",
+        "action": "Combat Shield [estimated from Stimpack completion]"
+      },
+      {
+        "time": "4:23",
+        "action": "Starport"
+      },
+      {
+        "time": "4:24",
+        "action": "Factory Reactor"
+      },
+      {
+        "time": "4:25",
+        "action": "Refinery [third]"
+      },
+      {
+        "time": "5:00",
+        "action": "Starport onto Factory Reactor"
+      },
+      {
+        "time": "5:30",
+        "action": "2x Medivac"
+      },
+      {
+        "time": "5:40",
+        "action": "[Stim/+1/Combat Shield timing; pressure Protoss third if unpunished]"
+      }
+    ],
+    "disabled": true
+  },
+  "tvz_clem_fast3cc_hellion_liberator_bio_mine_after_core": {
+    "steps": [
+      {
+        "time": "2:59",
+        "supply": 27,
+        "action": "Starport"
+      },
+      {
+        "time": "3:03",
+        "supply": 27,
+        "action": "Refinery"
+      },
+      {
+        "time": "3:10",
+        "supply": 28,
+        "action": "Hellion production [build up to 4]"
+      },
+      {
+        "time": "3:30",
+        "supply": 35,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "3:42",
+        "supply": 42,
+        "action": "Liberator"
+      },
+      {
+        "time": "3:48",
+        "supply": 45,
+        "action": "Marine [continuous]"
+      },
+      {
+        "time": "3:52",
+        "supply": 46,
+        "action": "Orbital Command [third]"
+      },
+      {
+        "time": "4:04",
+        "supply": 52,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:07",
+        "supply": 53,
+        "action": "Stimpack"
+      },
+      {
+        "time": "4:27",
+        "supply": 57,
+        "action": "2x Barracks"
+      },
+      {
+        "time": "4:29",
+        "supply": 57,
+        "action": "Starport Reactor"
+      },
+      {
+        "time": "4:30",
+        "supply": 58,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:32",
+        "supply": 59,
+        "action": "Factory Reactor"
+      },
+      {
+        "time": "4:36",
+        "supply": 61,
+        "action": "2x Refinery"
+      },
+      {
+        "time": "4:45",
+        "supply": 62,
+        "action": "2x Engineering Bay"
+      },
+      {
+        "time": "5:09",
+        "supply": 62,
+        "action": "2x Barracks"
+      },
+      {
+        "time": "5:16",
+        "supply": 64,
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "5:16",
+        "supply": 64,
+        "action": "Terran Infantry Armor Level 1"
+      },
+      {
+        "time": "5:26",
+        "supply": 71,
+        "action": "Factory Reactor [Widow Mine production]"
+      },
+      {
+        "time": "5:30",
+        "supply": 73,
+        "action": "2x Medivac"
+      },
+      {
+        "time": "5:47",
+        "supply": 81,
+        "action": "Combat Shield"
+      },
+      {
+        "time": "5:58",
+        "supply": 87,
+        "action": "2x Barracks Reactor"
+      },
+      {
+        "time": "6:05",
+        "supply": 94,
+        "action": "2x Medivac"
+      },
+      {
+        "time": "6:09",
+        "supply": 94,
+        "action": "Armory"
+      },
+      {
+        "time": "6:22",
+        "supply": 104,
+        "action": "2x Widow Mine"
+      },
+      {
+        "time": "6:33",
+        "supply": 112,
+        "action": "Refinery"
+      },
+      {
+        "time": "6:34",
+        "supply": 112,
+        "action": "Factory"
+      },
+      {
+        "time": "6:45",
+        "supply": 112,
+        "action": "2x Widow Mine"
+      },
+      {
+        "time": "7:00",
+        "action": "[clear creep with Marines, Widow Mines, and 4 forward Medivacs; leave 2 Medivacs home]"
+      }
+    ],
+    "disabled": true
+  },
+  "tvz_clem_fast3cc_hellion_banshee_bio_tank_after_core": {
+    "steps": [
+      {
+        "time": "3:00",
+        "supply": 28,
+        "action": "Hellion production [build up to 6]"
+      },
+      {
+        "time": "3:09",
+        "supply": 32,
+        "action": "Starport"
+      },
+      {
+        "time": "3:13",
+        "supply": 32,
+        "action": "Refinery"
+      },
+      {
+        "time": "3:20",
+        "supply": 34,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "3:52",
+        "supply": 44,
+        "action": "2x Banshee"
+      },
+      {
+        "time": "3:52",
+        "supply": 44,
+        "action": "Orbital Command [third]"
+      },
+      {
+        "time": "4:01",
+        "supply": 51,
+        "action": "Cloaking Field"
+      },
+      {
+        "time": "4:10",
+        "supply": 53,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "4:11",
+        "supply": 53,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:28",
+        "supply": 57,
+        "action": "2x Barracks"
+      },
+      {
+        "time": "4:35",
+        "supply": 61,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:38",
+        "supply": 62,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "4:46",
+        "supply": 65,
+        "action": "2x Refinery"
+      },
+      {
+        "time": "4:54",
+        "supply": 66,
+        "action": "Stimpack"
+      },
+      {
+        "time": "5:33",
+        "supply": 74,
+        "action": "2x Barracks"
+      },
+      {
+        "time": "5:35",
+        "supply": 74,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "5:35",
+        "supply": 74,
+        "action": "2x Engineering Bay"
+      },
+      {
+        "time": "5:47",
+        "supply": 77,
+        "action": "2x Supply Depot"
+      },
+      {
+        "time": "6:08",
+        "supply": 83,
+        "action": "Siege Tank production [build up to 3]"
+      },
+      {
+        "time": "6:10",
+        "supply": 85,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "6:15",
+        "supply": 88,
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "6:15",
+        "supply": 88,
+        "action": "Terran Infantry Armor Level 1"
+      },
+      {
+        "time": "6:17",
+        "supply": 88,
+        "action": "Medivac production"
+      },
+      {
+        "time": "6:21",
+        "supply": 93,
+        "action": "2x Barracks Reactor"
+      },
+      {
+        "time": "6:37",
+        "supply": 103,
+        "action": "4x Supply Depot"
+      },
+      {
+        "time": "6:59",
+        "supply": 110,
+        "action": "Armory"
+      },
+      {
+        "time": "7:00",
+        "action": "[clear creep with Marines, 3 Siege Tanks, Banshees, and Medivacs]"
+      },
+      {
+        "time": "7:36",
+        "supply": 115,
+        "action": "Factory"
+      },
+      {
+        "time": "7:36",
+        "supply": 115,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "7:38",
+        "supply": 115,
+        "action": "Marauder production"
+      },
+      {
+        "time": "7:46",
+        "supply": 120,
+        "action": "Command Center [fourth; make Planetary Fortress]"
+      }
+    ]
+  },
+  "tvz_mech_6_banshee_first_steps_after_core": {
+    "steps": [
+      {
+        "time": "1:31",
+        "supply": 20,
+        "action": "Reaper"
+      },
+      {
+        "time": "1:31",
+        "supply": 20,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:45",
+        "supply": 20,
+        "action": "Command Center"
+      },
+      {
+        "time": "1:52",
+        "supply": 21,
+        "action": "Factory"
+      },
+      {
+        "time": "2:06",
+        "supply": 22,
+        "action": "Barracks Reactor [for Factory swap]"
+      },
+      {
+        "time": "2:15",
+        "supply": 22,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:20",
+        "supply": 23,
+        "action": "Refinery"
+      },
+      {
+        "time": "2:46",
+        "supply": 24,
+        "action": "Starport"
+      },
+      {
+        "time": "2:49",
+        "supply": 28,
+        "action": "Factory onto Barracks Reactor"
+      },
+      {
+        "time": "2:49",
+        "supply": 28,
+        "action": "2x Hellion"
+      },
+      {
+        "time": "2:52",
+        "supply": 29,
+        "action": "Barracks Tech Lab [for Starport swap]"
+      },
+      {
+        "time": "2:58",
+        "supply": 29,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "3:12",
+        "supply": 34,
+        "action": "2x Hellion"
+      },
+      {
+        "time": "3:32",
+        "supply": 39,
+        "action": "Viking"
+      },
+      {
+        "time": "3:34",
+        "supply": 39,
+        "action": "2x Hellion"
+      },
+      {
+        "time": "3:45",
+        "supply": 43,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "3:50",
+        "supply": 45,
+        "action": "Starport onto Barracks Tech Lab [for Banshee production]"
+      },
+      {
+        "time": "3:50",
+        "supply": 45,
+        "action": "Cloaking Field [source label: Covert Banshee]"
+      },
+      {
+        "time": "4:00",
+        "supply": 46,
+        "action": "Banshee"
+      },
+      {
+        "time": "4:05",
+        "supply": 46,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:15",
+        "supply": 50,
+        "action": "2x Hellion"
+      },
+      {
+        "time": "4:20",
+        "supply": 51,
+        "action": "2x Supply Depot"
+      },
+      {
+        "time": "4:34",
+        "supply": 57,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:50",
+        "supply": 63,
+        "action": "Banshee"
+      },
+      {
+        "time": "5:00",
+        "supply": 63,
+        "action": "Command Center [third]"
+      },
+      {
+        "time": "5:05",
+        "supply": 69,
+        "action": "2x Hellion"
+      },
+      {
+        "time": "5:10",
+        "supply": 70,
+        "action": "2x Factory"
+      },
+      {
+        "time": "5:15",
+        "supply": 71,
+        "action": "2x Refinery"
+      },
+      {
+        "time": "5:55",
+        "supply": 84,
+        "action": "2x Armory"
+      },
+      {
+        "time": "5:55",
+        "supply": 84,
+        "action": "Engineering Bay"
+      },
+      {
+        "time": "6:05",
+        "supply": 85,
+        "action": "2x Factory"
+      },
+      {
+        "time": "6:10",
+        "action": "[continue Factory setup; upgrades after Armories complete]"
+      },
+      {
+        "time": "6:12",
+        "supply": 85,
+        "action": "Orbital Command [third]"
+      },
+      {
+        "time": "6:50",
+        "supply": 104,
+        "action": "2x Refinery"
+      },
+      {
+        "time": "8:00",
+        "action": "[take fourth base, add second Starport, keep Banshee and Tank production]"
+      },
+      {
+        "time": "9:00",
+        "action": "[attack with Hellion/Banshee/Tank mech if Zerg lacks tech units]"
+      }
+    ]
+  },
+  "tvz_3rax_pressure_after_reaper_expand": {
+    "steps": [
+      {
+        "time": "1:48",
+        "supply": 20,
+        "action": "Engineering Bay"
+      },
+      {
+        "time": "1:58",
+        "supply": 21,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "2:02",
+        "supply": 21,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:14",
+        "supply": 22,
+        "action": "Barracks"
+      },
+      {
+        "time": "2:25",
+        "supply": 23,
+        "action": "Barracks"
+      },
+      {
+        "time": "2:34",
+        "supply": 24,
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "2:36",
+        "supply": 24,
+        "action": "Marine"
+      },
+      {
+        "time": "2:39",
+        "supply": 25,
+        "action": "Marine"
+      },
+      {
+        "time": "2:51",
+        "supply": 27,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "2:54",
+        "supply": 27,
+        "action": "Marine"
+      },
+      {
+        "time": "2:57",
+        "supply": 27,
+        "action": "Marine"
+      },
+      {
+        "time": "3:01",
+        "supply": 30,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "3:13",
+        "supply": 31,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "3:19",
+        "supply": 31,
+        "action": "Stimpack"
+      },
+      {
+        "time": "3:20",
+        "supply": 33,
+        "action": "Marine"
+      },
+      {
+        "time": "3:22",
+        "supply": 33,
+        "action": "Marine"
+      },
+      {
+        "time": "3:24",
+        "supply": 33,
+        "action": "Marine"
+      },
+      {
+        "time": "3:28",
+        "supply": 36,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "3:54",
+        "supply": 44,
+        "action": "Combat Shield"
+      },
+      {
+        "time": "4:08",
+        "supply": 50,
+        "action": "Refinery"
+      },
+      {
+        "time": "4:10",
+        "supply": 52,
+        "action": "Refinery"
+      },
+      {
+        "time": "4:32",
+        "supply": 60,
+        "action": "Factory"
+      },
+      {
+        "time": "4:46",
+        "supply": 64,
+        "action": "Command Center [third]"
+      },
+      {
+        "time": "4:54",
+        "supply": 68,
+        "action": "Terran Infantry Armor Level 1"
+      },
+      {
+        "time": "5:15",
+        "supply": 70,
+        "action": "Starport"
+      },
+      {
+        "time": "5:25",
+        "supply": 76,
+        "action": "Concussive Shells"
+      },
+      {
+        "time": "5:59",
+        "supply": 84,
+        "action": "2x Medivac"
+      },
+      {
+        "time": "6:00",
+        "action": "[pressure with upgraded Marines before Zerg tech stabilizes]"
+      }
+    ],
+    "disabled": true
+  },
+  "tvp_safe_standard_3_1_1_raven_tank_after_core": {
+    "steps": [
+      {
+        "time": "2:14",
+        "supply": 23,
+        "action": "Bunker"
+      },
+      {
+        "time": "2:21",
+        "supply": 23,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "2:23",
+        "supply": 24,
+        "action": "Refinery [second; saturate immediately]"
+      },
+      {
+        "time": "2:40",
+        "supply": 26,
+        "action": "Supply Depot [inferred; prevents 31-supply block]"
+      },
+      {
+        "time": "2:52",
+        "supply": 26,
+        "action": "Hellion"
+      },
+      {
+        "time": "2:53",
+        "supply": 26,
+        "action": "Starport"
+      },
+      {
+        "time": "2:57",
+        "supply": 26,
+        "action": "2x Marine"
+      },
+      {
+        "time": "3:00",
+        "supply": 31,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "3:14",
+        "supply": 32,
+        "action": "Factory Tech Lab [for Starport/Raven swap]"
+      },
+      {
+        "time": "3:15",
+        "supply": 32,
+        "action": "2x Marine"
+      },
+      {
+        "time": "3:23",
+        "supply": 35,
+        "action": "Barracks [second production Barracks]"
+      },
+      {
+        "time": "3:33",
+        "supply": 36,
+        "action": "2x Marine"
+      },
+      {
+        "time": "3:36",
+        "supply": 39,
+        "action": "Starport onto Factory Tech Lab [first swap; for Raven]"
+      },
+      {
+        "time": "3:36",
+        "supply": 39,
+        "action": "Raven [only Raven in this standard branch]"
+      },
+      {
+        "time": "3:39",
+        "supply": 39,
+        "action": "Factory Tech Lab [second; rebuild after Starport takes first Tech Lab]"
+      },
+      {
+        "time": "3:40",
+        "supply": 39,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "3:51",
+        "supply": 43,
+        "action": "2x Marine"
+      },
+      {
+        "time": "3:52",
+        "supply": 43,
+        "action": "Marine production [continuous from Reactor Barracks]"
+      },
+      {
+        "time": "4:02",
+        "supply": 45,
+        "action": "Siege Tank [first; gas-tight]"
+      },
+      {
+        "time": "4:03",
+        "supply": 47,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:11",
+        "supply": 49,
+        "action": "Marine"
+      },
+      {
+        "time": "4:14",
+        "supply": 49,
+        "action": "Barracks [third Barracks]"
+      },
+      {
+        "time": "4:16",
+        "supply": 52,
+        "action": "Barracks onto Starport Tech Lab [second swap; for Stimpack]"
+      },
+      {
+        "time": "4:17",
+        "supply": 52,
+        "action": "Stimpack"
+      },
+      {
+        "time": "4:20",
+        "supply": 52,
+        "action": "Marine production [continuous; spend minerals]"
+      },
+      {
+        "time": "4:25",
+        "supply": 53,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:35",
+        "supply": 58,
+        "action": "Siege Tank [second]"
+      },
+      {
+        "time": "4:17",
+        "supply": 69,
+        "action": "Starport Reactor [after Barracks takes Tech Lab]"
+      },
+      {
+        "time": "4:38",
+        "supply": 58,
+        "action": "Engineering Bay"
+      },
+      {
+        "time": "4:39",
+        "supply": 61,
+        "action": "Refinery [third]"
+      },
+      {
+        "time": "4:45",
+        "supply": 63,
+        "action": "2x Supply Depot [inferred; source jumps to 68 supply]"
+      },
+      {
+        "time": "4:50",
+        "supply": 65,
+        "action": "Marine production [continuous from 3 Barracks]"
+      },
+      {
+        "time": "5:04",
+        "supply": 68,
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "5:05",
+        "supply": 68,
+        "action": "Refinery [fourth]"
+      },
+      {
+        "time": "5:17",
+        "supply": 70,
+        "action": "Factory Reactor [after Barracks takes rebuilt Tech Lab]"
+      },
+      {
+        "time": "5:18",
+        "supply": 72,
+        "action": "2x Supply Depot [inferred; prepares 75+ supply]"
+      },
+      {
+        "time": "5:21",
+        "supply": 75,
+        "action": "Barracks onto Factory Tech Lab [third swap; for Combat Shield]"
+      },
+      {
+        "time": "5:22",
+        "supply": 75,
+        "action": "Combat Shield"
+      },
+      {
+        "time": "5:24",
+        "supply": 75,
+        "action": "Marine/Marauder production [continuous]"
+      },
+      {
+        "time": "5:34",
+        "supply": 76,
+        "action": "Command Center [third]"
+      },
+      {
+        "time": "5:45",
+        "supply": 82,
+        "action": "2x Supply Depot [inferred; prevents 85+ block]"
+      },
+      {
+        "time": "5:55",
+        "supply": 85,
+        "action": "2x Barracks [go to 5 Barracks total]"
+      },
+      {
+        "time": "6:00",
+        "supply": 83,
+        "action": "Concussive Shells"
+      },
+      {
+        "time": "6:00",
+        "supply": 83,
+        "action": "2x Medivac"
+      },
+      {
+        "time": "6:10",
+        "supply": 85,
+        "action": "2x Missile Turret"
+      },
+      {
+        "time": "6:13",
+        "supply": 85,
+        "action": "2x Marauder"
+      },
+      {
+        "time": "6:15",
+        "supply": 85,
+        "action": "2x Widow Mine"
+      },
+      {
+        "time": "6:20",
+        "supply": 92,
+        "action": "3x Supply Depot [inferred; prepare 100+ supply]"
+      },
+      {
+        "time": "6:30",
+        "supply": 98,
+        "action": "Marine/Marauder production [continuous]"
+      },
+      {
+        "time": "6:43",
+        "supply": 101,
+        "action": "2x Marauder"
+      },
+      {
+        "time": "6:50",
+        "supply": 107,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "6:50",
+        "supply": 107,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "6:51",
+        "supply": 107,
+        "action": "2x Medivac"
+      },
+      {
+        "time": "6:51",
+        "supply": 107,
+        "action": "2x Widow Mine"
+      },
+      {
+        "time": "6:58",
+        "supply": 115,
+        "action": "Terran Infantry Armor Level 1"
+      },
+      {
+        "time": "7:04",
+        "supply": 117,
+        "action": "Orbital Command [third]"
+      }
+    ]
+  },
+  "tvp_clem_medivac_cyclone_pressure_after_core": {
+    "steps": [
+      {
+        "time": "1:26",
+        "supply": 19,
+        "action": "Marine"
+      },
+      {
+        "time": "1:27",
+        "supply": 19,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:38",
+        "supply": 20,
+        "action": "Command Center"
+      },
+      {
+        "time": "1:44",
+        "supply": 20,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "1:50",
+        "supply": 20,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:08",
+        "supply": 22,
+        "action": "Factory"
+      },
+      {
+        "time": "2:15",
+        "supply": 22,
+        "action": "Refinery"
+      },
+      {
+        "time": "2:20",
+        "supply": 22,
+        "action": "2x Marine"
+      },
+      {
+        "time": "2:38",
+        "supply": 26,
+        "action": "2x Marine"
+      },
+      {
+        "time": "2:50",
+        "supply": 29,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "2:52",
+        "supply": 29,
+        "action": "Starport"
+      },
+      {
+        "time": "2:54",
+        "supply": 29,
+        "action": "Hellion"
+      },
+      {
+        "time": "3:16",
+        "supply": 35,
+        "action": "Factory Tech Lab"
+      },
+      {
+        "time": "3:28",
+        "supply": 39,
+        "action": "Medivac"
+      },
+      {
+        "time": "3:34",
+        "supply": 45,
+        "action": "Cyclone"
+      },
+      {
+        "time": "3:55",
+        "supply": 49,
+        "action": "Barracks"
+      },
+      {
+        "time": "4:01",
+        "supply": 51,
+        "action": "Liberator"
+      },
+      {
+        "time": "4:09",
+        "supply": 52,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "4:39",
+        "supply": 65,
+        "action": "Barracks"
+      },
+      {
+        "time": "4:52",
+        "action": "Engineering Bay"
+      },
+      {
+        "time": "4:52",
+        "action": "Stimpack"
+      },
+      {
+        "time": "4:55",
+        "supply": 66,
+        "action": "Starport Reactor"
+      },
+      {
+        "time": "5:03",
+        "action": "Factory Tech Lab"
+      },
+      {
+        "time": "5:03",
+        "action": "Refinery"
+      },
+      {
+        "time": "5:11",
+        "supply": 69,
+        "action": "Bunker"
+      },
+      {
+        "time": "5:36",
+        "supply": 77,
+        "action": "Factory Reactor"
+      },
+      {
+        "time": "5:38",
+        "supply": 77,
+        "action": "Combat Shield"
+      },
+      {
+        "time": "5:39",
+        "supply": 77,
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "5:48",
+        "action": "Medivac"
+      },
+      {
+        "time": "5:52",
+        "supply": 80,
+        "action": "Medivac"
+      },
+      {
+        "time": "6:15",
+        "supply": 89,
+        "action": "2x Widow Mine"
+      },
+      {
+        "time": "6:32",
+        "supply": 97,
+        "action": "Concussive Shells"
+      },
+      {
+        "time": "6:50",
+        "supply": 106,
+        "action": "Command Center [third]"
+      },
+      {
+        "time": "7:18",
+        "action": "2x Widow Mine"
+      }
+    ],
+    "disabled": true
+  },
+  "proxy_2rax_marauder_tvp_after_core": {
+    "steps": [
+      {
+        "time": "0:42",
+        "supply": 15,
+        "action": "Barracks [proxy first]"
+      },
+      {
+        "time": "0:46",
+        "supply": 16,
+        "action": "Refinery"
+      },
+      {
+        "time": "1:01",
+        "supply": 17,
+        "action": "Barracks [proxy second]"
+      },
+      {
+        "time": "1:29",
+        "supply": 19,
+        "action": "Reaper"
+      },
+      {
+        "time": "1:31",
+        "supply": 19,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:45",
+        "supply": 20,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "1:56",
+        "supply": 20,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "2:06",
+        "supply": 21,
+        "action": "Barracks Tech Lab"
+      },
+      {
+        "time": "2:34",
+        "supply": 23,
+        "action": "Concussive Shells"
+      },
+      {
+        "time": "2:35",
+        "supply": 23,
+        "action": "2x Marauder"
+      },
+      {
+        "time": "2:52",
+        "supply": 28,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:56",
+        "supply": 28,
+        "action": "Marauder"
+      },
+      {
+        "time": "3:14",
+        "supply": 31,
+        "action": "2x Marauder"
+      },
+      {
+        "time": "3:16",
+        "supply": 31,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "3:19",
+        "supply": 31,
+        "action": "Command Center"
+      },
+      {
+        "time": "3:30",
+        "supply": 34,
+        "action": "Refinery [second]"
+      },
+      {
+        "time": "3:36",
+        "supply": 34,
+        "action": "Bunker [forward]"
+      },
+      {
+        "time": "3:38",
+        "supply": 34,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "3:44",
+        "supply": 34,
+        "action": "2x Marauder"
+      },
+      {
+        "time": "3:59",
+        "supply": 38,
+        "action": "Factory"
+      },
+      {
+        "time": "4:05",
+        "supply": 38,
+        "action": "Marauder"
+      },
+      {
+        "time": "4:16",
+        "supply": 40,
+        "action": "Bunker [forward second]"
+      },
+      {
+        "time": "4:35",
+        "supply": 40,
+        "action": "Marauder"
+      },
+      {
+        "time": "4:36",
+        "supply": 40,
+        "action": "Stimpack"
+      },
+      {
+        "time": "4:37",
+        "supply": 40,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "4:49",
+        "supply": 43,
+        "action": "Refinery [third]"
+      },
+      {
+        "time": "4:53",
+        "supply": 41,
+        "action": "Starport"
+      },
+      {
+        "time": "4:54",
+        "supply": 41,
+        "action": "Factory Tech Lab"
+      },
+      {
+        "time": "5:00",
+        "supply": 42,
+        "action": "Marine"
+      },
+      {
+        "time": "5:07",
+        "supply": 44,
+        "action": "Marine"
+      },
+      {
+        "time": "5:14",
+        "supply": 46,
+        "action": "Combat Shield"
+      },
+      {
+        "time": "5:18",
+        "supply": 46,
+        "action": "Marine"
+      },
+      {
+        "time": "5:26",
+        "supply": 48,
+        "action": "Marauder"
+      },
+      {
+        "time": "5:27",
+        "supply": 48,
+        "action": "Engineering Bay"
+      },
+      {
+        "time": "5:27",
+        "supply": 48,
+        "action": "Barracks"
+      },
+      {
+        "time": "5:29",
+        "supply": 51,
+        "action": "Factory Reactor"
+      },
+      {
+        "time": "5:38",
+        "supply": 52,
+        "action": "Marine"
+      },
+      {
+        "time": "5:40",
+        "supply": 52,
+        "action": "Refinery [fourth]"
+      },
+      {
+        "time": "5:43",
+        "supply": 54,
+        "action": "Raven"
+      },
+      {
+        "time": "5:49",
+        "supply": 54,
+        "action": "Marine"
+      },
+      {
+        "time": "5:56",
+        "supply": 57,
+        "action": "Marine"
+      },
+      {
+        "time": "6:07",
+        "supply": 60,
+        "action": "Marine"
+      },
+      {
+        "time": "6:14",
+        "supply": 62,
+        "action": "Marine"
+      },
+      {
+        "time": "6:24",
+        "supply": 63,
+        "action": "Widow Mine"
+      },
+      {
+        "time": "6:24",
+        "supply": 63,
+        "action": "Marine"
+      },
+      {
+        "time": "6:26",
+        "supply": 66,
+        "action": "Raven"
+      },
+      {
+        "time": "6:42",
+        "supply": 65,
+        "action": "Marine"
+      },
+      {
+        "time": "6:55",
+        "supply": 71,
+        "action": "Factory Reactor"
+      },
+      {
+        "time": "6:57",
+        "supply": 71,
+        "action": "Barracks"
+      },
+      {
+        "time": "7:09",
+        "supply": 70,
+        "action": "Raven"
+      }
+    ],
+    "disabled": true
+  },
+  "tvt_safe_factory_expand_3cc_raven_tank_after_core": {
+    "steps": [
+      {
+        "time": "1:58",
+        "supply": 21,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "2:16",
+        "supply": 22,
+        "action": "Command Center [natural]"
+      },
+      {
+        "time": "2:26",
+        "supply": 23,
+        "action": "Hellion"
+      },
+      {
+        "time": "2:34",
+        "supply": 25,
+        "action": "Reaper production [continue to source count]"
+      },
+      {
+        "time": "2:38",
+        "supply": 28,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:47",
+        "supply": 29,
+        "action": "Hellion"
+      },
+      {
+        "time": "2:59",
+        "supply": 31,
+        "action": "Starport"
+      },
+      {
+        "time": "3:07",
+        "supply": 32,
+        "action": "2x Marine"
+      },
+      {
+        "time": "3:09",
+        "supply": 32,
+        "action": "Factory Tech Lab"
+      },
+      {
+        "time": "3:27",
+        "supply": 36,
+        "action": "Cyclone"
+      },
+      {
+        "time": "3:29",
+        "supply": 36,
+        "action": "Refinery [third]"
+      },
+      {
+        "time": "3:31",
+        "supply": 36,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "3:36",
+        "supply": 39,
+        "action": "Starport Tech Lab"
+      },
+      {
+        "time": "3:38",
+        "supply": 39,
+        "action": "2x Marine"
+      },
+      {
+        "time": "3:54",
+        "supply": 43,
+        "action": "Raven"
+      },
+      {
+        "time": "4:02",
+        "supply": 45,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "4:16",
+        "supply": 53,
+        "action": "Interference Matrix"
+      },
+      {
+        "time": "4:17",
+        "supply": 53,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:30",
+        "supply": 53,
+        "action": "Command Center [third]"
+      },
+      {
+        "time": "4:34",
+        "supply": 54,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "4:39",
+        "supply": 54,
+        "action": "Raven"
+      },
+      {
+        "time": "4:39",
+        "supply": 54,
+        "action": "2x Marine"
+      },
+      {
+        "time": "4:56",
+        "supply": 61,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "4:59",
+        "supply": 61,
+        "action": "2x Marine"
+      },
+      {
+        "time": "5:08",
+        "supply": 69,
+        "action": "Refinery [fourth]"
+      },
+      {
+        "time": "5:27",
+        "supply": 71,
+        "action": "Stimpack"
+      },
+      {
+        "time": "5:28",
+        "supply": 71,
+        "action": "2x Viking"
+      },
+      {
+        "time": "5:36",
+        "supply": 77,
+        "action": "2x Barracks"
+      },
+      {
+        "time": "5:42",
+        "supply": 77,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "5:43",
+        "supply": 82,
+        "action": "2x Engineering Bay"
+      },
+      {
+        "time": "5:45",
+        "supply": 82,
+        "action": "Orbital Command [third]"
+      },
+      {
+        "time": "5:54",
+        "supply": 79,
+        "action": "Marine"
+      },
+      {
+        "time": "6:00",
+        "supply": 80,
+        "action": "2x Viking"
+      },
+      {
+        "time": "6:06",
+        "supply": 84,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "6:11",
+        "supply": 86,
+        "action": "Marine"
+      },
+      {
+        "time": "6:15",
+        "supply": 86,
+        "action": "Terran Infantry Armor Level 1"
+      },
+      {
+        "time": "6:15",
+        "supply": 86,
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "6:19",
+        "supply": 89,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "6:37",
+        "supply": 95,
+        "action": "2x Barracks"
+      },
+      {
+        "time": "6:37",
+        "supply": 95,
+        "action": "2x Viking"
+      },
+      {
+        "time": "6:42",
+        "supply": 97,
+        "action": "2x Barracks Reactor"
+      },
+      {
+        "time": "6:53",
+        "supply": 101,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "6:54",
+        "supply": 105,
+        "action": "Missile Turret"
+      },
+      {
+        "time": "6:59",
+        "supply": 105,
+        "action": "Missile Turret"
+      },
+      {
+        "time": "7:07",
+        "supply": 107,
+        "action": "Sensor Tower"
+      },
+      {
+        "time": "7:17",
+        "supply": 114,
+        "action": "2x Medivac"
+      },
+      {
+        "time": "7:26",
+        "supply": 120,
+        "action": "2x Barracks Reactor"
+      },
+      {
+        "time": "7:49",
+        "supply": 117,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "7:51",
+        "supply": 117,
+        "action": "Medivac"
+      },
+      {
+        "time": "7:55",
+        "supply": 121,
+        "action": "2x Refinery"
+      },
+      {
+        "time": "7:56",
+        "supply": 121,
+        "action": "Combat Shield"
+      },
+      {
+        "time": "8:09",
+        "supply": 127,
+        "action": "Armory"
+      }
+    ]
+  },
+  "tvt_foxer_3reaper_2hellion_raven_after_core": {
+    "steps": [
+      {
+        "time": "2:05",
+        "supply": 21,
+        "action": "Reaper [third]"
+      },
+      {
+        "time": "2:16",
+        "supply": 23,
+        "action": "Command Center"
+      },
+      {
+        "time": "2:25",
+        "supply": 24,
+        "action": "2x Hellion"
+      },
+      {
+        "time": "2:40",
+        "supply": 28,
+        "action": "Supply Depot [spot Medivac drops]"
+      },
+      {
+        "time": "2:56",
+        "supply": 31,
+        "action": "Starport"
+      },
+      {
+        "time": "3:05",
+        "supply": 32,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "3:10",
+        "supply": 32,
+        "action": "Factory Tech Lab"
+      },
+      {
+        "time": "3:30",
+        "supply": 34,
+        "action": "Orbital Command [natural]"
+      },
+      {
+        "time": "3:35",
+        "supply": 34,
+        "action": "Cyclone"
+      },
+      {
+        "time": "3:35",
+        "supply": 34,
+        "action": "Starport Tech Lab"
+      },
+      {
+        "time": "3:36",
+        "supply": 37,
+        "action": "Refinery [third]"
+      },
+      {
+        "time": "3:55",
+        "supply": 41,
+        "action": "Raven production [build up to 3]"
+      },
+      {
+        "time": "3:55",
+        "supply": 41,
+        "action": "Interference Matrix"
+      },
+      {
+        "time": "4:12",
+        "supply": 48,
+        "action": "Siege Tank production [continuous]"
+      },
+      {
+        "time": "4:18",
+        "supply": 52,
+        "action": "4x Supply Depot"
+      },
+      {
+        "time": "5:16",
+        "supply": 74,
+        "action": "Command Center [third]"
+      },
+      {
+        "time": "5:44",
+        "supply": 83,
+        "action": "2x Barracks"
+      },
+      {
+        "time": "5:53",
+        "supply": 87,
+        "action": "Starport Reactor"
+      },
+      {
+        "time": "6:01",
+        "supply": 88,
+        "action": "2x Engineering Bay"
+      },
+      {
+        "time": "6:06",
+        "supply": 89,
+        "action": "Stimpack"
+      },
+      {
+        "time": "6:16",
+        "supply": 91,
+        "action": "Refinery [fourth]"
+      },
+      {
+        "time": "6:28",
+        "supply": 92,
+        "action": "Orbital Command [third]"
+      },
+      {
+        "time": "6:29",
+        "supply": 92,
+        "action": "Terran Infantry Weapons Level 1"
+      },
+      {
+        "time": "6:29",
+        "supply": 92,
+        "action": "Terran Infantry Armor Level 1"
+      },
+      {
+        "time": "6:36",
+        "supply": 93,
+        "action": "Starport Reactor [second; start Medivacs after swap]"
+      },
+      {
+        "time": "6:45",
+        "action": "[attack before 7:00 with 3 Ravens, Siege Tanks, and Marines]"
+      }
+    ],
+    "disabled": true
+  },
+  "one_base_tank_viking_liberator_push_after_core": {
+    "steps": [
+      {
+        "time": "1:32",
+        "supply": 19,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:33",
+        "supply": 19,
+        "action": "Factory"
+      },
+      {
+        "time": "1:36",
+        "supply": 19,
+        "action": "Marine"
+      },
+      {
+        "time": "1:47",
+        "supply": 20,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "1:57",
+        "supply": 20,
+        "action": "Marine"
+      },
+      {
+        "time": "2:18",
+        "supply": 23,
+        "action": "Factory Tech Lab"
+      },
+      {
+        "time": "2:18",
+        "supply": 23,
+        "action": "Starport"
+      },
+      {
+        "time": "2:20",
+        "supply": 23,
+        "action": "Marine"
+      },
+      {
+        "time": "2:28",
+        "supply": 24,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:38",
+        "supply": 26,
+        "action": "Marine"
+      },
+      {
+        "time": "2:44",
+        "supply": 26,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "2:53",
+        "supply": 31,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:55",
+        "supply": 31,
+        "action": "Starport Reactor"
+      },
+      {
+        "time": "3:19",
+        "supply": 31,
+        "action": "Marine"
+      },
+      {
+        "time": "3:19",
+        "supply": 31,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "3:32",
+        "supply": 35,
+        "action": "2x Viking"
+      },
+      {
+        "time": "3:51",
+        "supply": 40,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "4:02",
+        "supply": 43,
+        "action": "Liberator"
+      },
+      {
+        "time": "4:16",
+        "supply": 47,
+        "action": "Viking"
+      },
+      {
+        "time": "4:47",
+        "supply": 50,
+        "action": "Command Center"
+      },
+      {
+        "time": "4:51",
+        "supply": 50,
+        "action": "Siege Tank"
+      },
+      {
+        "time": "4:54",
+        "supply": 53,
+        "action": "Viking"
+      },
+      {
+        "time": "5:05",
+        "supply": 56,
+        "action": "Marine"
+      },
+      {
+        "time": "5:15",
+        "action": "[push timing: 3 Tanks, 9-10 Marines, 3 Vikings, 1 Liberator]"
+      }
+    ]
+  },
+  "one_base_cloak_banshee_tank_allin_after_core": {
+    "steps": [
+      {
+        "time": "1:33",
+        "supply": 19,
+        "action": "Barracks Reactor"
+      },
+      {
+        "time": "1:40",
+        "supply": 19,
+        "action": "Orbital Command"
+      },
+      {
+        "time": "1:41",
+        "supply": 19,
+        "action": "Factory"
+      },
+      {
+        "time": "1:42",
+        "supply": 19,
+        "action": "Supply Depot"
+      },
+      {
+        "time": "2:09",
+        "supply": 23,
+        "action": "Marine [continuous]"
+      },
+      {
+        "time": "2:30",
+        "supply": 24,
+        "action": "Starport"
+      },
+      {
+        "time": "2:31",
+        "supply": 24,
+        "action": "Factory Tech Lab"
+      },
+      {
+        "time": "2:35",
+        "supply": 26,
+        "action": "Supply Depot [continuous]"
+      },
+      {
+        "time": "2:40",
+        "supply": 27,
+        "action": "Lift Factory; Starport onto Factory Tech Lab"
+      },
+      {
+        "time": "2:40",
+        "supply": 27,
+        "action": "Factory starts second Tech Lab after landing"
+      },
+      {
+        "time": "3:00",
+        "supply": 29,
+        "action": "Banshee [continuous]"
+      },
+      {
+        "time": "3:01",
+        "supply": 29,
+        "action": "Cloaking Field"
+      },
+      {
+        "time": "3:05",
+        "action": "Factory Tech Lab complete"
+      },
+      {
+        "time": "3:11",
+        "supply": 30,
+        "action": "SCV [stop at 16-17]"
+      },
+      {
+        "time": "3:20",
+        "supply": 35,
+        "action": "Siege Tank [continuous]"
+      },
+      {
+        "time": "3:50",
+        "supply": 40,
+        "action": "[send first Banshee after Cloak]"
+      },
+      {
+        "time": "5:00",
+        "supply": 60,
+        "action": "[push with minimum 3 Siege Tanks]"
+      }
+    ]
+  }
+}
