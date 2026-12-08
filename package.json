@@ -26,7 +26,8 @@
     "dist:win": "npm run build && electron-builder --win --publish never"
   },
   "dependencies": {
-    "ajv": "^8.17.1"
+    "ajv": "^8.17.1",
+    "koffi": "^3.4.0"
   },
   "devDependencies": {
     "@types/node": "^24.9.1",
@@ -50,7 +51,13 @@
       "dist/**",
       "dist-electron/**",
       "schemas/**",
-      "package.json"
+      "package.json",
+      "node_modules/koffi/**/*",
+      "node_modules/@koromix/**/*"
+    ],
+    "asarUnpack": [
+      "**/node_modules/koffi/**",
+      "**/node_modules/@koromix/**"
     ],
     "extraResources": [
       {

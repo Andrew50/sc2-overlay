@@ -13,7 +13,14 @@ export default defineConfig({
   plugins: [
     electron({
       main: {
-        entry: "electron/main.ts"
+        entry: "electron/main.ts",
+        vite: {
+          build: {
+            rollupOptions: {
+              external: ["koffi"]
+            }
+          }
+        }
       },
       preload: {
         input: "electron/preload.ts"

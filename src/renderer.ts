@@ -25,7 +25,7 @@ const COUNTDOWN_JUMP_SECONDS = 5;
 const TICK_INTERVAL_MS = 100;
 const DECISION_INPUT_BUFFER_MS = 350;
 const ACTION_SELECTION_EPSILON_SECONDS = 0.001;
-const DEBUG_NAVIGATION = true;
+const DEBUG_NAVIGATION = false;
 
 interface AppState {
   data: InitialAppData;
@@ -1755,9 +1755,19 @@ async function main(): Promise<void> {
   render(state);
   setupFocusedFallback(state);
   startTickLoop(state);
+  const logPageFocus = (source: string): void => {
+    window.overlayApi.debugLog(
+      `[focus] page ${source} hasFocus=${document.hasFocus()} visibility=${document.visibilityState}`
+    );
+  };
+  window.addEventListener("focus", () => logPageFocus("window-focus"));
+  window.addEventListener("blur", () => logPageFocus("window-blur"));
+  document.addEventListener("visibilitychange", () => logPageFocus("visibility"));
   window.overlayApi.onControlAction((action) => {
+    logPageFocus(`control-action ${action} before`);
     debugNavigation("overlay control action received", { action });
     handleAction(state, action, "overlay-control");
+    logPageFocus(`control-action ${action} after`);
   });
   window.overlayApi.onPracticeSession((config) => {
     enterPracticeMode(state, config);

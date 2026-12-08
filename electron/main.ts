@@ -11,6 +11,7 @@ import type { SetBranchDisabledRequest } from "../src/core/branch-state/types";
 import { updateDecisionLabel } from "../src/core/update-decision-label/service";
 import type { UpdateDecisionLabelRequest } from "../src/core/update-decision-label/types";
 import type { AppConfig, ControlAction, InitialAppData, PracticeSessionConfig } from "../src/core/types";
+import { clearWindowsKeyHook, parseAccelerator, setWindowsKeyBindings, type WindowsKeyBinding } from "./win-key-hook";
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const RENDERER_DIST_INDEX = path.resolve(THIS_DIR, "../dist/index.html");
@@ -87,7 +88,7 @@ function broadcastControlAction(action: ControlAction): void {
     lastChooseBroadcastAtMs[action] = now;
   }
   console.log(
-    `Global shortcut callback fired: ${action} [focused=${windowFocused} visible=${windowVisible} now=${now}]`
+    `[hotkey] ${action} [focused=${windowFocused} visible=${windowVisible}]`
   );
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.webContents.send("control-action", action);
@@ -153,6 +154,52 @@ function setOverlayAlwaysOnTop(window: BrowserWindow, enabled: boolean): void {
   window.setAlwaysOnTop(enabled);
 }
 
+function overlayShouldStayUnfocused(): boolean {
+  return process.platform === "win32" || process.platform === "darwin";
+}
+
+function logFocus(message: string): void {
+  const overlay =
+    mainWindow && !mainWindow.isDestroyed()
+      ? `overlay#${mainWindow.id} focused=${mainWindow.isFocused()} focusable=${mainWindow.isFocusable()}`
+      : "overlay=missing";
+  const viewer =
+    viewerWindow && !viewerWindow.isDestroyed()
+      ? `viewer#${viewerWindow.id} focused=${viewerWindow.isFocused()} focusable=${viewerWindow.isFocusable()}`
+      : "viewer=none";
+  const focused = BrowserWindow.getFocusedWindow();
+  console.log(`[focus] ${message} | ${overlay} | ${viewer} | focusedWindow=${focused ? focused.id : "none"}`);
+}
+
+// A registered hotkey gives this process permission to become the foreground
+// window. The overlay must refuse that, or StarCraft loses the keyboard.
+let releasingOverlayFocus = false;
+function keepOverlayUnfocused(window: BrowserWindow | null, reason: string): void {
+  if (!window || window.isDestroyed() || !overlayShouldStayUnfocused()) {
+    logFocus(`release skipped (${reason}) destroyed-or-platform`);
+    return;
+  }
+  if (releasingOverlayFocus) {
+    logFocus(`release skipped (${reason}) reentrant`);
+    return;
+  }
+  releasingOverlayFocus = true;
+  try {
+    const beforeFocused = window.isFocused();
+    const beforeFocusable = window.isFocusable();
+    window.setFocusable(false);
+    if (window.isFocused()) {
+      window.blur();
+    }
+    logFocus(
+      `release (${reason}) beforeFocused=${beforeFocused} beforeFocusable=${beforeFocusable} ` +
+        `afterFocused=${window.isFocused()} afterFocusable=${window.isFocusable()}`
+    );
+  } finally {
+    releasingOverlayFocus = false;
+  }
+}
+
 function applyWindowOverlayOptions(window: BrowserWindow, config: AppConfig): void {
   if (config.window.clickThrough) {
     window.setIgnoreMouseEvents(true, { forward: true });
@@ -180,7 +227,9 @@ function reassertOverlayWindow(reason: string): void {
   if (initialData.config.window.alwaysOnTop && !(process.platform === "linux" && isLinuxWayland)) {
     mainWindow.moveTop();
   }
-  console.log(`Reasserted overlay window state (${reason}).`);
+  if (mainWindow.isFocused()) {
+    logFocus(`reassert left overlay focused (${reason})`);
+  }
 }
 
 function scheduleOverlayReassert(reason: string): void {
@@ -233,7 +282,16 @@ function attachOverlayWindowHandlers(window: BrowserWindow): void {
     refreshOverlayReassertLoop();
   });
   window.on("restore", () => schedule("restore"));
-  window.on("blur", () => schedule("blur"));
+  window.on("blur", () => {
+    logFocus("overlay blur event");
+    schedule("blur");
+  });
+  window.on("focus", () => {
+    logFocus("overlay focus event");
+    keepOverlayUnfocused(window, "focus-event");
+  });
+  window.webContents.on("focus", () => logFocus("overlay webContents focus"));
+  window.webContents.on("blur", () => logFocus("overlay webContents blur"));
   window.webContents.on("did-finish-load", () => schedule("did-finish-load"));
 }
 
@@ -288,6 +346,7 @@ function createMainWindow(config: AppConfig): BrowserWindow {
     frame: config.window.frame,
     transparent: config.window.transparent,
     alwaysOnTop: config.window.alwaysOnTop,
+    focusable: !overlayShouldStayUnfocused(),
     autoHideMenuBar: true,
     webPreferences: {
       preload: resolvePreloadScript(),
@@ -329,6 +388,8 @@ function createViewerWindow(): BrowserWindow {
     }
     showMainWindow();
   });
+  browserWindow.on("focus", () => logFocus("viewer focus event"));
+  browserWindow.on("blur", () => logFocus("viewer blur event"));
 
   return browserWindow;
 }
@@ -357,18 +418,19 @@ async function showViewerWindow(): Promise<void> {
   if (viewerWindow.isMinimized()) {
     viewerWindow.restore();
   }
+  logFocus("showViewer before show/focus");
   viewerWindow.show();
   viewerWindow.focus();
+  logFocus("showViewer after show/focus");
 }
 
-function registerGlobalHotkeys(config: AppConfig): void {
-  globalShortcut.unregisterAll();
+interface HotkeyRegistration {
+  id: string;
+  accelerator: string;
+  onPress: () => void;
+}
 
-  if (!config.hotkeys.globalEnabled) {
-    console.log("Global hotkeys are disabled in config.hotkeys.globalEnabled.");
-    return;
-  }
-
+function collectHotkeyRegistrations(config: AppConfig): HotkeyRegistration[] {
   const hotkeyMap: Record<ControlAction, string> = {
     choose1: config.hotkeys.global.choose1,
     choose2: config.hotkeys.global.choose2,
@@ -380,32 +442,74 @@ function registerGlobalHotkeys(config: AppConfig): void {
     jumpNext: config.hotkeys.global.jumpNext,
     pause: config.hotkeys.global.pause ?? ""
   };
+  const registrations: HotkeyRegistration[] = [];
+  for (const [action, accelerator] of Object.entries(hotkeyMap) as Array<[ControlAction, string]>) {
+    if (!accelerator) {
+      continue;
+    }
+    registrations.push({
+      id: action,
+      accelerator,
+      onPress: () => broadcastControlAction(action)
+    });
+  }
   const toggleVisibilityAccelerator = config.hotkeys.global.toggleVisibility ?? "";
+  if (toggleVisibilityAccelerator) {
+    registrations.push({
+      id: "toggleVisibility",
+      accelerator: toggleVisibilityAccelerator,
+      onPress: () => {
+        const isVisible = toggleMainWindowVisibility();
+        console.log(`[hotkey] toggleVisibility visible=${isVisible}`);
+      }
+    });
+  }
   const openViewerAccelerator = config.hotkeys.global.openViewer ?? "";
+  if (openViewerAccelerator) {
+    registrations.push({
+      id: "openViewer",
+      accelerator: openViewerAccelerator,
+      onPress: () => {
+        void showViewerWindow();
+      }
+    });
+  }
   console.log(
     `Global hotkey config: ${inspect(
-      {
-        choose1: hotkeyMap.choose1,
-        choose2: hotkeyMap.choose2,
-        choose3: hotkeyMap.choose3,
-        reset: hotkeyMap.reset,
-        jumpForward: hotkeyMap.jumpForward,
-        jumpBackward: hotkeyMap.jumpBackward,
-        jumpPrevious: hotkeyMap.jumpPrevious,
-        jumpNext: hotkeyMap.jumpNext,
-        pause: hotkeyMap.pause,
-        toggleVisibility: toggleVisibilityAccelerator,
-        openViewer: openViewerAccelerator
-      },
+      Object.fromEntries(registrations.map((registration) => [registration.id, registration.accelerator])),
       { compact: true }
     )}`
   );
+  return registrations;
+}
 
+function registerWithGlobalShortcut(registration: HotkeyRegistration): void {
+  const ok = globalShortcut.register(registration.accelerator, registration.onPress);
+  if (!ok) {
+    console.warn(
+      `Failed to register global shortcut for ${registration.id}: ${registration.accelerator}. ` +
+        "This often means the key is reserved by the OS or desktop environment."
+    );
+    return;
+  }
+  console.log(`Registered global shortcut for ${registration.id}: ${registration.accelerator}`);
+}
+
+function registerGlobalHotkeys(config: AppConfig): void {
+  globalShortcut.unregisterAll();
+
+  if (!config.hotkeys.globalEnabled) {
+    if (process.platform === "win32") {
+      clearWindowsKeyHook();
+    }
+    console.log("Global hotkeys are disabled in config.hotkeys.globalEnabled.");
+    return;
+  }
+
+  const registrations = collectHotkeyRegistrations(config);
   const isGnomeWayland =
     isLinuxWayland && (process.env.XDG_CURRENT_DESKTOP ?? "").toLowerCase().includes("gnome");
-  const hasBareFunctionKeys = [...Object.values(hotkeyMap), toggleVisibilityAccelerator, openViewerAccelerator].some(
-    (accelerator) => /^f\d{1,2}$/i.test(accelerator)
-  );
+  const hasBareFunctionKeys = registrations.some((registration) => /^f\d{1,2}$/i.test(registration.accelerator));
   if (isGnomeWayland && hasBareFunctionKeys) {
     console.warn(
       "GNOME Wayland typically blocks bare F-key global shortcuts via portal APIs. " +
@@ -413,48 +517,36 @@ function registerGlobalHotkeys(config: AppConfig): void {
     );
   }
 
-  for (const [action, accelerator] of Object.entries(hotkeyMap) as Array<[ControlAction, string]>) {
-    if (!accelerator) {
-      continue;
+  if (process.platform === "win32") {
+    const hooked: WindowsKeyBinding[] = [];
+    const fallback: HotkeyRegistration[] = [];
+    for (const registration of registrations) {
+      const parsed = parseAccelerator(registration.accelerator);
+      if (!parsed) {
+        fallback.push(registration);
+        continue;
+      }
+      hooked.push({
+        ...parsed,
+        id: registration.id,
+        onPress: registration.onPress
+      });
     }
-    const ok = globalShortcut.register(accelerator, () => broadcastControlAction(action));
-    if (!ok) {
-      console.warn(
-        `Failed to register global shortcut for ${action}: ${accelerator}. ` +
-          "This often means the key is reserved by the OS or desktop environment."
-      );
-    } else {
-      console.log(`Registered global shortcut for ${action}: ${accelerator}`);
+    const installed = hooked.length === 0 || setWindowsKeyBindings(hooked);
+    if (installed) {
+      for (const binding of hooked) {
+        console.log(`Registered low-level hotkey for ${binding.id}`);
+      }
+      for (const registration of fallback) {
+        registerWithGlobalShortcut(registration);
+      }
+      return;
     }
+    console.warn("[hotkey] low-level hook unavailable; falling back to global shortcuts");
   }
 
-  if (toggleVisibilityAccelerator) {
-    const ok = globalShortcut.register(toggleVisibilityAccelerator, () => {
-      const isVisible = toggleMainWindowVisibility();
-      console.log(`Overlay visibility toggled via global hotkey: ${isVisible ? "shown" : "hidden"}`);
-    });
-    if (!ok) {
-      console.warn(
-        `Failed to register global shortcut for toggleVisibility: ${toggleVisibilityAccelerator}. ` +
-          "This often means the key is reserved by the OS or desktop environment."
-      );
-    } else {
-      console.log(`Registered global shortcut for toggleVisibility: ${toggleVisibilityAccelerator}`);
-    }
-  }
-
-  if (openViewerAccelerator) {
-    const ok = globalShortcut.register(openViewerAccelerator, () => {
-      void showViewerWindow();
-    });
-    if (!ok) {
-      console.warn(
-        `Failed to register global shortcut for openViewer: ${openViewerAccelerator}. ` +
-          "This often means the key is reserved by the OS or desktop environment."
-      );
-    } else {
-      console.log(`Registered global shortcut for openViewer: ${openViewerAccelerator}`);
-    }
+  for (const registration of registrations) {
+    registerWithGlobalShortcut(registration);
   }
 }
 
@@ -661,6 +753,7 @@ app.on("second-instance", () => {
 app.on("will-quit", () => {
   clearOverlayReassertTimeouts();
   stopOverlayReassertLoop();
+  clearWindowsKeyHook();
   globalShortcut.unregisterAll();
 });
 
