@@ -1,0 +1,42 @@
+services:
+  sc2_overlay_sync:
+    container_name: sc2_overlay_sync
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /data
+      PORT: "8080"
+    volumes:
+      - /var/lib/sc2-overlay/builds:/data
+    expose:
+      - "8080"
+    networks:
+      - sync
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/health').then((response)=>process.exit(response.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  sc2_overlay_cloudflared:
+    container_name: sc2_overlay_cloudflared
+    image: cloudflare/cloudflared:2026.10.5
+    command: tunnel run --token ${SC2_CLOUDFLARED_TOKEN}
+    restart: unless-stopped
+    depends_on:
+      - sc2_overlay_sync
+    networks:
+      - sync
+
+networks:
+  sync:
+    name: sc2sync_net

@@ -8,6 +8,11 @@ release/
 # (used as bundled defaults / import scaffold) is tracked.
 /builds/
 
+# Per-device sync credentials and the last-synced hashes. Packaged installs keep
+# these under Electron user data; dev keeps them in the repo root.
+/sync.json
+/sync-state.json
+
 # OS / editor
 .DS_Store
 Thumbs.db

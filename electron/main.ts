@@ -11,6 +11,7 @@ import type { SetBranchDisabledRequest } from "../src/core/branch-state/types";
 import { updateDecisionLabel } from "../src/core/update-decision-label/service";
 import type { UpdateDecisionLabelRequest } from "../src/core/update-decision-label/types";
 import type { AppConfig, ControlAction, InitialAppData, PracticeSessionConfig } from "../src/core/types";
+import { startBuildSync, type BuildSyncHandle } from "./sync-client";
 import { clearWindowsKeyHook, parseAccelerator, setWindowsKeyBindings, type WindowsKeyBinding } from "./win-key-hook";
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +26,7 @@ let viewerWindow: BrowserWindow | null = null;
 let initialData: InitialAppData | null = null;
 let runtimeDataRoot = "";
 let runtimeSchemaRoot = "";
+let buildSync: BuildSyncHandle | null = null;
 const CHOOSE_REPEAT_GUARD_MS = 300;
 const lastChooseBroadcastAtMs: Partial<Record<ControlAction, number>> = {};
 const OVERLAY_REASSERT_DELAYS_MS = [0, 50, 250, 1000];
@@ -288,6 +290,7 @@ function attachOverlayWindowHandlers(window: BrowserWindow): void {
   });
   window.on("focus", () => {
     logFocus("overlay focus event");
+    buildSync?.notifyFocus();
     keepOverlayUnfocused(window, "focus-event");
   });
   window.webContents.on("focus", () => logFocus("overlay webContents focus"));
@@ -388,7 +391,10 @@ function createViewerWindow(): BrowserWindow {
     }
     showMainWindow();
   });
-  browserWindow.on("focus", () => logFocus("viewer focus event"));
+  browserWindow.on("focus", () => {
+    logFocus("viewer focus event");
+    buildSync?.notifyFocus();
+  });
   browserWindow.on("blur", () => logFocus("viewer blur event"));
 
   return browserWindow;
@@ -623,6 +629,20 @@ function resolveBuildsDirectoryPath(): string {
   return path.resolve(runtimeDataRoot, initialData.config.data.buildsPath);
 }
 
+function startSync(): void {
+  if (!initialData) {
+    return;
+  }
+  buildSync?.stop();
+  buildSync = startBuildSync({
+    dataRoot: runtimeDataRoot,
+    buildsDir: resolveBuildsDirectoryPath(),
+    reload: () => {
+      reloadAppData();
+    }
+  });
+}
+
 function setupIpc(): void {
   ipcMain.handle("app:get-initial-data", () => {
     if (!initialData) {
@@ -721,6 +741,7 @@ async function bootstrap(): Promise<void> {
   setupIpc();
   await loadRenderer(mainWindow);
   refreshOverlayReassertLoop();
+  startSync();
 }
 
 app.whenReady().then(() => {
@@ -751,6 +772,7 @@ app.on("second-instance", () => {
 });
 
 app.on("will-quit", () => {
+  buildSync?.stop();
   clearOverlayReassertTimeouts();
   stopOverlayReassertLoop();
   clearWindowsKeyHook();

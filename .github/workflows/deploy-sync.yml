@@ -1,0 +1,56 @@
+name: Deploy sync server
+
+on:
+  push:
+    branches: [prod]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-sync
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy sync server
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Write .env
+        shell: bash
+        env:
+          SC2_CLOUDFLARED_TOKEN: ${{ secrets.SC2_CLOUDFLARED_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SC2_CLOUDFLARED_TOKEN}" ]; then
+            echo "::error::Missing SC2_CLOUDFLARED_TOKEN secret"
+            exit 1
+          fi
+          printf 'SC2_CLOUDFLARED_TOKEN=%s\n' "${SC2_CLOUDFLARED_TOKEN}" > sync-server/.env
+
+      - name: Deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -p sc2sync -f sync-server/docker-compose.prod.yaml up -d --build
+
+      - name: Confirm health
+        shell: bash
+        run: |
+          set -euo pipefail
+          for _ in $(seq 1 30); do
+            status="$(docker inspect -f '{{.State.Health.Status}}' sc2_overlay_sync 2>/dev/null || echo starting)"
+            echo "sc2_overlay_sync health=${status}"
+            if [ "${status}" = "healthy" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::sc2_overlay_sync did not become healthy"
+          docker logs sc2_overlay_sync || true
+          exit 1

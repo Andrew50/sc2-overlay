@@ -45,7 +45,7 @@ npm ci
 npm run dev          # Electron overlay + Vite
 ```
 
-Build JSON is local and gitignored. Packaged installs seed from `seeds/builds/`. For local development you can start empty (the app launches with no races) or copy the seed:
+Build JSON is local and gitignored. Packaged installs seed from `seeds/builds/`. With a `sync.json` file (see [Build sync](#build-sync)), the app keeps that directory aligned with the server. For local development you can start empty (the app launches with no races) or copy the seed:
 
 ```bash
 mkdir -p builds && cp seeds/builds/starter.json builds/
@@ -78,7 +78,8 @@ Covers action normalization, Spawning Tool/SALT parsing, merge/divergence behavi
 
 ## Project layout
 
-- `electron/` — main process: windows, global shortcuts, IPC, packaged data bootstrap
+- `electron/` — main process: windows, global shortcuts, IPC, packaged data bootstrap, build sync client
+- `sync-server/` — build-file server deployed on the self-hosted runner
 - `src/renderer.ts` — overlay UI and timer / decision flow
 - `src/viewer/` — build-order graph UI
 - `src/core/` — loader, graph traversal, import/merge, branch/label mutations
@@ -86,6 +87,30 @@ Covers action normalization, Spawning Tool/SALT parsing, merge/divergence behavi
 - `seeds/builds/` — bundled first-run scaffold
 - `scripts/` — CLI import, validation, path dumping
 - `tests/` — unit tests and fixtures
+
+## Build sync
+
+The overlay syncs the builds directory it already uses. Dev reads `<repo>/builds`. A packaged app reads its Electron user-data `builds/` folder (`%APPDATA%\sc2-overlay\data\builds` on Windows, `~/.config/sc2-overlay/data/builds` on Linux, `~/Library/Application Support/sc2-overlay/data/builds` on macOS). Missing `sync.json` leaves sync off.
+
+The server is the shared copy. It runs on the Debian host and is reached through a Cloudflare tunnel. Cloudflare Access checks a per-computer service token before the request is forwarded. The server itself does not have a login. Pushes to `prod`, or a manual run of **Deploy sync server**, deploy it with the self-hosted runner. App installers still come from `v*` tags. One release is required to ship the client. Later build edits sync without a new installer.
+
+One-time setup:
+
+1. On the Debian machine, register a self-hosted GitHub Actions runner for `Andrew50/sc2-overlay` (the goals runner is registered to a different repo). Create `/var/lib/sc2-overlay/builds`.
+2. In Zero Trust, create a tunnel separate from the goals tunnel. Point its public hostname at `http://sc2_overlay_sync:8080`. Store the tunnel token as the `SC2_CLOUDFLARED_TOKEN` GitHub secret.
+3. Create a self-hosted Access application for that hostname, one service token per computer, and a policy that allows those tokens only. Revoke a lost computer by deleting its service token.
+4. Run **Deploy sync server** on the `sync` branch for the first deploy. Later deploys are a push to `prod`.
+5. On each computer, create `sync.json` next to the app's other runtime data (the repo root in dev, `data/sync.json` under Electron user data when packaged):
+
+```json
+{
+  "baseUrl": "https://<hostname>",
+  "accessClientId": "<service token client id>",
+  "accessClientSecret": "<service token client secret>"
+}
+```
+
+The app polls every 15 seconds, shortly after a local edit, and when a window gains focus. If this computer and the server both changed the same file, the local bytes are saved beside it as `<name>.conflict-<device>.json` and the working file becomes the server copy. `npm run view` without Electron writes the same folder; those edits upload the next time the Electron app is open.
 
 ## Releases
 
